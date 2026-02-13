@@ -1,0 +1,327 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Single-screen cinematic love confession with ink-flow reveal, subtle particles, and YES/NO branching",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a single-screen mobile-first layout with exactly one central message container that accumulates revealed lines and gently auto-scrolls.",
+      "acceptanceCriteria": [
+        "There is exactly one message container on the page; all lines render inside it in a single vertical flow.",
+        "As new lines appear, the container gently scrolls to the newest line without sudden jumps.",
+        "No duplicated blocks appear (specifically no repeated/duplicated “Hey you…” / “Heyyou” sections)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-screen React UI with one central scrollable message container that renders all revealed lines in-order inside the same container and performs gentle auto-scroll-to-latest on new line reveal (no duplicate container instances)."
+        },
+        {
+          "path": "frontend/src/components/MessageContainer.tsx",
+          "operation": "create",
+          "description": "Add a dedicated MessageContainer component that owns the single scroll area and exposes a safe API for appending lines and auto-scrolling without sudden jumps."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement deterministic sequential reveal with cinematic pacing, handwriting-style ink-flow animation, and post-line glow/fade accent.",
+      "acceptanceCriteria": [
+        "Each line animates in with a handwriting/ink-flow effect and a soft fade-in; it does not look like monospaced/character-by-character robotic typing.",
+        "After each line completes, a subtle glow/fade accent plays once, then settles.",
+        "The reveal system supports per-line pauses/delays (including 1s, 1.5s, and gentle pauses between lines) and runs deterministically (no repeating lines)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useSequentialReveal.ts",
+          "operation": "create",
+          "description": "Create a deterministic sequential reveal engine (state machine + timers) that appends lines exactly once, supports per-line delays, and exposes lifecycle callbacks (line start/line complete) for glow accents; includes protection against rapid re-entry/duplicate injections."
+        },
+        {
+          "path": "frontend/src/components/InkRevealLine.tsx",
+          "operation": "create",
+          "description": "Create an InkRevealLine component that renders a revealed line using a handwriting/ink-flow styled animation (non-robotic), plus a one-shot subtle glow/fade accent after the line completes."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add global keyframes/utilities for ink-flow reveal, soft fade-in, and post-line glow accent; ensure motion feels cinematic and gentle."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind with project-specific keyframes/animations (ink-flow reveal, glow settle, gentle shake, tremble, soft zoom) to keep motion language consistent and reusable across scenes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Apply cinematic love-letter theme: white→blush gradient background, warm center glow, paper texture overlay, and cursive+serif typography with mobile-first cleanliness.",
+      "acceptanceCriteria": [
+        "Background shows a soft white→blush gradient with a warm center glow and an extremely subtle paper texture overlay.",
+        "Typography clearly uses a cursive handwritten style for the letter feel, paired with a readable serif for any supporting/system text.",
+        "Layout is mobile-first (looks correct on small screens first) and remains clean and uncluttered."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add font loading for a handwritten cursive font and a soft serif font (for supporting/system text) and ensure the document is configured for mobile-first rendering."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define the cinematic theme styling: soft white→blush gradient background, warm center glow, and typography tokens that apply cursive for letter content and serif for supporting/system text; ensure mobile-first spacing and uncluttered layout."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the theme into the single-screen layout: apply background gradient + center glow layers behind the one message container, ensuring readability and a clean mobile-first composition."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add a subtle particle layer (hearts, snowflakes, occasional pizza slices, rising heart particles) and briefly intensify on YES overload, then return to baseline.",
+      "acceptanceCriteria": [
+        "Particles are present, subtle, and do not obstruct readability of the central message container.",
+        "Hearts, snowflakes, and pizza slices move slowly; pizza appears only occasionally.",
+        "On YES overload, particle motion/intensity increases briefly and then returns to baseline automatically."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ParticleLayer.tsx",
+          "operation": "create",
+          "description": "Create a minimal particle layer (e.g., canvas or lightweight DOM) that renders slow romantic motion: soft glowing hearts, gentle drifting snowflakes, occasional tiny pizza slices, and small rising heart particles; keep density low to preserve readability."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Mount ParticleLayer behind the message container and drive its baseline vs. overload intensity via app state (brief speed/density boost on YES overload, then automatically return to normal)."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add styling to ensure particles remain subtle (opacity, blur/glow, z-index) and never overpower the message container legibility."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement the Opening Sequence (exact lines and pauses) in the single container and show YES/NO buttons after the question line.",
+      "acceptanceCriteria": [
+        "Opening lines appear sequentially in the same container with the specified pauses (including the explicit 1s and 1.5s pauses).",
+        "After “Will you be my valentine?” the YES and NO buttons appear beneath it and match the requested labels exactly.",
+        "Buttons have rounded styling and a subtle glow consistent with the overall theme."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/content/script.ts",
+          "operation": "create",
+          "description": "Define the opening sequence script as an ordered list of lines with explicit delays (including the required 1s after “Hey you…” and 1.5s after “Is my heart typing.”) to feed the reveal engine deterministically."
+        },
+        {
+          "path": "frontend/src/components/ChoiceButtons.tsx",
+          "operation": "create",
+          "description": "Create the YES 💘 and NO 😒 button row with soft rounded styling and subtle glow. Use the shadcn-ui component library where appropriate (e.g., Button) to ensure consistent UI primitives; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Opening Sequence into the sequential reveal engine so lines appear in the single message container and render the ChoiceButtons only after “Will you be my valentine?” has revealed."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement NO behavior: shake NO, append the exact rejection line once, then fade NO away while YES remains.",
+      "acceptanceCriteria": [
+        "Tapping NO triggers a gentle shake animation on NO.",
+        "The exact text “That answer does not exist.” appears once below the buttons and remains readable.",
+        "The NO button fades out and is no longer clickable; the YES button remains visible and clickable."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ChoiceButtons.tsx",
+          "operation": "modify",
+          "description": "Implement NO interaction state: trigger gentle shake on press, then disable and fade out NO; keep YES enabled. Ensure NO cannot be tapped repeatedly to inject duplicates."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "On NO press, append exactly one new line below the buttons reading “That answer does not exist.” using the same message container and reveal system safeguards (no duplicates)."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add gentle shake and soft fade-out animations for the NO button consistent with the cinematic motion language (subtle, not comedic)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement YES overload cinematic sequence (visual intensify + overlays + particle boost) and then continue the confession in the same container.",
+      "acceptanceCriteria": [
+        "YES triggers the full overload sequence (background intensify, zoom, tremble, 2s pink-red flash, heart expansion, brief particle swirl/speed-up).",
+        "The overlay shows the three system lines exactly as provided, with slow dramatic entrance and a soft ember-like flicker effect.",
+        "After the overload sequence ends, the UI returns to the warm blush theme and the next lines begin revealing inside the same message container (no page navigation)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/OverloadOverlay.tsx",
+          "operation": "create",
+          "description": "Create the dramatic overlay for YES overload displaying exactly: “ERROR 143: TOO MUCH LOVE DETECTED”, “SYSTEM OVERHEATING”, “HEART CAPACITY EXCEEDED” with slow entrance and soft ember-like flicker styling."
+        },
+        {
+          "path": "frontend/src/components/ScreenEffectsLayer.tsx",
+          "operation": "create",
+          "description": "Create a reusable screen-effects layer that can apply soft zoom-in, subtle tremble, and a pink-red flash overlay for ~2 seconds, coordinated by app state (no navigation)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire YES behavior: start overload state (background intensify, zoom, tremble, 2s flash), trigger slow-motion outward heart expansion effect, instruct ParticleLayer to briefly swirl/speed up snow/pizza, then return to baseline and resume sequential reveal in the same message container."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add overload-specific animations/styles (intensified blush wash, tremble, soft zoom, ember flicker, flash overlay timing) ensuring the only abrupt flash is the intentional ~2s pink-red overlay."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "After overload, reveal the full confession sequence in order in the same container; render the long paragraph exactly with slower reveal and a 2s pause after completion.",
+      "acceptanceCriteria": [
+        "All confession lines appear in the exact order specified, each as its own line in the same container.",
+        "The long paragraph beginning with “Ichaya, enth ishtann ariyuo enk? I love you...” is rendered exactly as provided (character-for-character, including punctuation/casing/spaces as given) and uses a slightly slower reveal pace than surrounding lines.",
+        "After the long paragraph completes, the reveal pauses for ~2 seconds before continuing with the next lines."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/content/script.ts",
+          "operation": "modify",
+          "description": "Add the post-YES confession sequence script with exact line order and exact long paragraph content as provided; mark the long paragraph with a slower reveal profile and enforce a ~2s pause after it completes."
+        },
+        {
+          "path": "frontend/src/hooks/useSequentialReveal.ts",
+          "operation": "modify",
+          "description": "Support per-line reveal profiles (normal vs. slower) and explicit post-line pauses, including a required ~2s pause after the long paragraph, while guaranteeing deterministic one-time insertion."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "After the YES overload finishes, start the confession reveal script in the same message container without resetting prior lines and without creating any duplicate blocks."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement the final scene reveal, show the kiss button, and play the kiss effects before fading in the final lines.",
+      "acceptanceCriteria": [
+        "The four ‘You chose me…’ lines reveal sequentially and then the kiss button appears with a glowing handwritten style.",
+        "Pressing the kiss button triggers: heart explosion + rising kiss emojis + warm blush fill + gentle slow fade.",
+        "After the effect, the final three lines fade in (in order) and remain visible as the closing state."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/KissButton.tsx",
+          "operation": "create",
+          "description": "Create the glowing handwritten button labeled exactly “Press here for a kiss 💋”. Use the shadcn-ui component library where appropriate (e.g., Button) while applying handwritten/glow styling; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/KissEffectsLayer.tsx",
+          "operation": "create",
+          "description": "Create kiss interaction effects: soft heart explosion, floating kiss emojis rising upward, warm blush glow fill, and a gentle slow fade; designed to run once and settle into the closing state."
+        },
+        {
+          "path": "frontend/src/content/script.ts",
+          "operation": "modify",
+          "description": "Add the final scene line script (four reveal lines, then kiss interaction gate, then final three lines) ensuring the exact order and closing persistence."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the final scene into the existing single-container flow: reveal the four lines, display KissButton, run KissEffectsLayer on press, then fade in the final three lines and lock the closing state."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add global polish: smooth transitions, no audio, no duplicated blocks, and safe handling of rapid tapping across branches.",
+      "acceptanceCriteria": [
+        "There is no background music or audio playback.",
+        "Transitions are smooth (no abrupt flashing except the intentional 2s pink-red overload flash overlay).",
+        "Rapid interactions do not create duplicated lines, duplicated containers, or repeated opening blocks; the story state remains consistent."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useInteractionLock.ts",
+          "operation": "create",
+          "description": "Create a small interaction-lock hook/util to prevent rapid tapping from restarting sequences, double-triggering overload/kiss effects, or injecting duplicate lines during active animations."
+        },
+        {
+          "path": "frontend/src/hooks/useSequentialReveal.ts",
+          "operation": "modify",
+          "description": "Harden the reveal engine against rapid user interactions by enforcing idempotent line appends, cancellation rules, and consistent state progression (no repeats, no replays unless explicitly reset)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply interaction locks to YES/NO/kiss actions and ensure the app never mounts multiple message containers, never repeats the opening block, and never triggers any audio playback."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Define and apply a coherent warm/blush visual system (no blue/purple primary accents) across container, buttons, overlays, and particles.",
+      "acceptanceCriteria": [
+        "A consistent palette and motion style is applied throughout (container, buttons, overlays, particles) and feels warm/blush-based rather than blue/purple-led.",
+        "Typography, spacing, and glow effects feel intentional and consistent across all scenes (opening, choice, overload, confession, kiss)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define global design tokens via CSS variables (warm/blush palette, glow/shadow parameters, spacing scale, font stacks) and apply consistently across container, buttons, overlays, and particles; avoid blue/purple as primary accents."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Map Tailwind theme extensions to the warm/blush design tokens (colors, shadows, radii, and motion utilities) to keep styling coherent across the entire experience."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure all scene states (opening/choice/overload/confession/kiss) use the same visual system: consistent spacing, typography usage, and glow language across the single-screen flow."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Add the generated paper texture image as a static asset and use it as a subtle full-screen overlay.",
+      "acceptanceCriteria": [
+        "The paper texture asset is stored under frontend/public/assets/generated and is referenced directly by the frontend (not served from the backend).",
+        "The texture overlay is subtle (does not reduce legibility) and covers the viewport consistently across scenes."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/paper-texture-seamless.dim_2048x2048.png",
+          "operation": "create",
+          "description": "Add the generated static paper texture asset at the exact path frontend/public/assets/generated/paper-texture-seamless.dim_2048x2048.png so the frontend can reference it directly."
+        },
+        {
+          "path": "frontend/src/components/PaperTextureOverlay.tsx",
+          "operation": "create",
+          "description": "Create a full-viewport overlay component that references frontend/public/assets/generated/paper-texture-seamless.dim_2048x2048.png with low opacity and an appropriate blend mode to preserve text readability."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire PaperTextureOverlay so it covers the viewport consistently across all scenes while staying behind the message text and not harming legibility."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T12:42:12.060Z",
+  "summary": "Most core UI pieces for the single-screen sequential confession flow are present (single message container with smooth auto-scroll, opening script with YES/NO buttons, NO shake+fade with rejection line, YES overload overlay with screen effects, particles with overload intensity, paper texture overlay, and kiss interaction effects). However, key timing/animation requirements are only partially implemented: per-line pauseAfter and per-line slow reveal are not supported (only the last line’s pauseAfter is honored), and the YES overload is missing the specific “hearts expanding outward in slow motion” effect. The diff also introduces unrequested template features (Internet Identity/actor infrastructure and a promotional footer).",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Reveal system supports per-line pauses/delays (including 1s, 1.5s, and gentle pauses between lines) and runs deterministically (no repeating lines).",
+      "reason": "The reveal engine only applies `pauseAfter` for the final line of a script; intermediate `pauseAfter` values are ignored, so the engine does not support per-line pauses as specified.",
+      "evidence": [
+        "frontend/src/hooks/useSequentialReveal.ts",
+        "frontend/src/content/script.ts"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "YES overload includes hearts expanding outward in slow motion as part of the cinematic ‘system overload’ sequence.",
+      "reason": "No dedicated heart-expansion/outward burst effect is implemented for the YES overload sequence; only a speed multiplier for existing particles and overlays (zoom/tremble/flash/background intensify) are evident.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ScreenEffectsLayer.tsx",
+        "frontend/src/components/ParticleLayer.tsx"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Long paragraph is revealed with slightly slower reveal speed than surrounding lines and a ~2-second pause after it completes.",
+      "reason": "Although the long paragraph line includes `speed: 'slow'` and `pauseAfter: 2000` in the script, the reveal hook does not use `speed` at all and only honors `pauseAfter` on the last line of the entire script, not after the long paragraph line.",
+      "evidence": [
+        "frontend/src/content/script.ts",
+        "frontend/src/hooks/useSequentialReveal.ts"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity authentication/provider and actor management infrastructure included in the app tree.",
+      "reason": "BuildRequest explicitly lists Internet Identity authentication/login flow as a non-goal; the diff still wires `InternetIdentityProvider` and includes identity/actor hooks.",
+      "evidence": [
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Promotional footer link to caffeine.ai.",
+      "reason": "Not requested in any requirement and adds extra UI content outside the specified love-letter flow.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "description": "Backend canister stub added (empty Motoko actor).",
+      "reason": "Backend features were a non-goal unless required for static hosting; the diff adds a backend file with no described use.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.78,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/ChoiceButtons.tsx",
+    "frontend/src/components/InkRevealLine.tsx",
+    "frontend/src/components/KissButton.tsx",
+    "frontend/src/components/KissEffectsLayer.tsx",
+    "frontend/src/components/MessageContainer.tsx",
+    "frontend/src/components/OverloadOverlay.tsx",
+    "frontend/src/components/PaperTextureOverlay.tsx",
+    "frontend/src/components/ParticleLayer.tsx",
+    "frontend/src/components/ScreenEffectsLayer.tsx",
+    "frontend/src/content/script.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useSequentialReveal.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

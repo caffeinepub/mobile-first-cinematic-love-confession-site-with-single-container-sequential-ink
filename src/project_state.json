@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Mobile-first cinematic interactive love confession website with a single central message container that reveals lines sequentially (handwriting ink-flow + fade), subtle dreamy particles, and interactive YES/NO branching leading to a romantic 'system overload' and final kiss interaction.",
+  "architectural_notes": [
+    "Use ONE central message container (no stacked chat bubbles); append sentences/lines sequentially inside it and gently auto-scroll.",
+    "Handwriting/ink-flow reveal animation (not robotic typing) + smooth fade; slight glow after each line completes; configurable pauses between specific lines.",
+    "Branching UI: YES/NO buttons under 'Will you be my valentine?' with NO shake + 'That answer does not exist.' then NO fades away; YES remains/continues.",
+    "YES path triggers cinematic 'system overload' (background intensifies, soft zoom, subtle tremble, ember-like flicker text overlays, 2s pink-red flash overlay, temporary particle speed/swirl increase) then returns to calm.",
+    "Content requirement: include the provided long message EXACTLY as written; slow down reveal speed for that section and pause 2s after completion.",
+    "Mobile-first performance and accessibility considerations for animations/particles; no background music."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Subtle seamless paper texture with light fibers/grain on off-white background (paper-texture-seamless.dim_2048x2048.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-screen-mobile-first-layout-with-one-central-message-container-no-stacked-chat-bubbles-that-displays-all-revealed-lines-in-order-inside-the-same-container-with-gentle-auto-scroll-to-keep-the-newest-line-visible",
+      "title": "Create a single-screen, mobile-first layout with ONE central message container (no stacked chat bubbles) that displays all revealed lines in order inside the same container, with gentle auto-scroll to keep the newest line visible.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-sequential-reveal-engine-for-the-message-container-each-sentence-line-appears-below-the-previous-one-with-smooth-fade-in-plus-a-handwriting-style-ink-flowing-animation-not-robotic-typing-cinematic-pacing-and-a-subtle-glow-fade-after-each-sentence-completes",
+      "title": "Implement the sequential reveal engine for the message container: each sentence/line appears below the previous one with smooth fade-in plus a handwriting-style “ink flowing” animation (not robotic typing), cinematic pacing, and a subtle glow/fade after each sentence completes.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-the-cinematic-visual-theme-consistently-across-the-page-soft-white-to-blush-pink-gradient-background-gentle-warm-center-glow-very-subtle-paper-texture-overlay-and-typography-that-mixes-an-elegant-handwritten-cursive-font-with-a-soft-serif-font-for-supporting-text-ensure-an-emotionally-intimate-dramatic-love-letter-writing-itself-atmosphere",
+      "title": "Apply the cinematic visual theme consistently across the page: soft white-to-blush-pink gradient background, gentle warm center glow, very subtle paper texture overlay, and typography that mixes an elegant handwritten cursive font with a soft serif font for supporting text; ensure an emotionally intimate, dramatic ‘love letter writing itself’ atmosphere.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-subtle-minimal-particle-layer-not-cluttered-with-slow-romantic-motion-soft-floating-glowing-hearts-gentle-drifting-snowflakes-occasional-tiny-pizza-slices-and-small-glowing-heart-particles-rising-upward-during-the-yes-system-overload-moment-briefly-increase-particle-intensity-speed-still-tasteful-and-then-return-to-normal",
+      "title": "Add a subtle, minimal particle layer (not cluttered) with slow romantic motion: soft floating glowing hearts, gentle drifting snowflakes, occasional tiny pizza slices, and small glowing heart particles rising upward; during the YES ‘system overload’ moment, briefly increase particle intensity/speed (still tasteful) and then return to normal.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-opening-sequence-inside-the-single-message-container-with-the-exact-line-order-and-pauses-hey-you-pause-1s-i-need-you-to-read-this-slowly-pause-like-really-slowly-pause-because-this-pause-is-my-heart-typing-then-pause-1-5s-then-reveal-will-you-be-my-valentine-after-that-line-render-two-buttons-yes-and-no-soft-rounded-subtle-glow",
+      "title": "Implement the Opening Sequence inside the single message container with the exact line order and pauses: “Hey you…” (pause 1s), “I need you to read this slowly.” (pause), “Like really slowly.” (pause), “Because this…” (pause), “Is my heart typing.” then pause 1.5s, then reveal “Will you be my valentine?”; after that line, render two buttons: “YES 💘” and “NO 😒” (soft rounded, subtle glow).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-no-button-behavior-on-tap-the-no-button-gently-shakes-a-new-line-appears-below-the-buttons-that-reads-exactly-that-answer-does-not-exist-then-the-no-button-fades-away-softly-while-yes-remains-available",
+      "title": "Implement NO button behavior: on tap, the NO button gently shakes, a new line appears below the buttons that reads exactly “That answer does not exist.”, then the NO button fades away softly while YES remains available.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-yes-button-behavior-trigger-a-cinematic-romantic-system-overload-sequence-including-1-intensified-blush-background-2-soft-zoom-in-3-subtle-screen-tremble-4-a-soft-pink-red-flash-overlay-for-2-seconds-5-hearts-expanding-outward-in-slow-motion-6-brief-swirl-speed-up-of-snow-and-pizza-particles-and-7-an-overlay-that-appears-slowly-and-dramatically-with-these-lines-exactly-error-143-too-much-love-detected-system-overheating-heart-capacity-exceeded-overlay-letters-should-flicker-softly-like-glowing-embers-after-the-overload-the-scene-returns-to-warm-blush-tones-and-continues-the-confession-sequence-in-the-same-message-container",
+      "title": "Implement YES button behavior: trigger a cinematic ‘romantic system overload’ sequence including (1) intensified blush background, (2) soft zoom-in, (3) subtle screen tremble, (4) a soft pink-red flash overlay for ~2 seconds, (5) hearts expanding outward in slow motion, (6) brief swirl/speed-up of snow and pizza particles, and (7) an overlay that appears slowly and dramatically with these lines exactly: “ERROR 143: TOO MUCH LOVE DETECTED”, “SYSTEM OVERHEATING”, “HEART CAPACITY EXCEEDED”; overlay letters should flicker softly like glowing embers; after the overload, the scene returns to warm blush tones and continues the confession sequence in the SAME message container.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-after-the-yes-overload-calms-down-reveal-the-emotional-confession-sequence-sequentially-in-the-same-message-container-with-gentle-pauses-between-lines-using-the-exact-line-order-provided-including-the-long-paragraph-that-must-be-displayed-exactly-as-written-no-wording-changes-and-with-slightly-slower-reveal-speed-for-that-paragraph-and-a-2-second-pause-after-it-completes",
+      "title": "After the YES overload calms down, reveal the emotional confession sequence sequentially in the SAME message container with gentle pauses between lines, using the exact line order provided, including the long paragraph that must be displayed EXACTLY as written (no wording changes) and with slightly slower reveal speed for that paragraph and a 2-second pause after it completes.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-final-scene-sequential-reveal-and-final-interaction-reveal-you-chose-me-and-i-choose-you-every-time-in-every-universe-then-show-a-glowing-handwritten-button-labeled-exactly-press-here-for-a-kiss-on-press-trigger-a-soft-heart-explosion-floating-kiss-emojis-rising-upward-warm-blush-glow-filling-the-screen-and-a-gentle-slow-fade-then-fade-in-the-final-lines-i-choose-you-always-forever-fingers-crossed-my-love-my-home",
+      "title": "Implement the Final Scene sequential reveal and final interaction: reveal “You chose me.” “And I choose you.” “Every time.” “In every universe.” then show a glowing handwritten button labeled exactly “Press here for a kiss 💋”. On press: trigger a soft heart explosion, floating kiss emojis rising upward, warm blush glow filling the screen, and a gentle slow fade; then fade in the final lines: “I choose you. Always.” “Forever fingers crossed.” “My love. My home.”",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-global-behavior-and-polish-smooth-transitions-throughout-no-background-music-clean-layout-and-no-duplicated-text-blocks-across-any-branch-paths-handle-rapid-tapping-safely-e-g-prevent-duplicate-line-injections-or-restarting-sequences-mid-animation",
+      "title": "Ensure global behavior and polish: smooth transitions throughout, no background music, clean layout, and no duplicated text blocks across any branch paths; handle rapid tapping safely (e.g., prevent duplicate line injections or restarting sequences mid-animation).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-apply-one-coherent-visual-system-colors-typography-scale-spacing-shadows-glows-motion-language-consistent-with-an-intense-cinematic-lover-girl-dramatic-love-letter-aesthetic-avoiding-blue-purple-as-primary-accents-use-it-consistently-across-background-container-buttons-overlays-and-particles",
+      "title": "Define and apply one coherent visual system (colors, typography scale, spacing, shadows/glows, motion language) consistent with an ‘intense cinematic lover girl’ dramatic love-letter aesthetic, avoiding blue/purple as primary accents; use it consistently across background, container, buttons, overlays, and particles.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-generated-paper-texture-image-as-a-static-asset-and-use-it-as-a-very-subtle-full-screen-overlay-low-opacity-blend-mode-as-appropriate-to-support-the-love-letter-paper-feel-without-harming-text-readability",
+      "title": "Add the generated paper texture image as a static asset and use it as a very subtle full-screen overlay (low opacity, blend mode as appropriate) to support the ‘love letter’ paper feel without harming text readability.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build single-container sequential love-letter reveal experience (handwriting-style ink-flow animation, fade/glow, gentle auto-scroll, cinematic pacing)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement interactive Valentine prompt with YES/NO buttons and branching behaviors (NO shake + message + fade; YES triggers overload sequence then continues confession)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Create cinematic visual design: blush gradient background, warm center glow, subtle paper texture, elegant cursive + serif typography; mobile-first layout; no background music",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add subtle dreamy particle system (floating glowing hearts, slow snowflakes, occasional tiny pizza slices, small rising heart particles) with non-cluttered motion and brief intensity change during overload",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add final 'Press here for a kiss 💋' interaction with heart explosion, rising kiss emojis, warm blush glow fill, and gentle fade to final lines",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Mobile-first cinematic love confession site with single-container sequential ink-flow reveal and interactive YES/NO branching",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

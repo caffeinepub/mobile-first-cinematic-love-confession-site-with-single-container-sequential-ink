@@ -1,0 +1,17 @@
+{
+  "frontend/src/App.tsx": "Main application component orchestrating the cinematic love confession flow with state management for opening, choice, overload, confession, final, and kiss sequences; coordinates all visual layers and interactions.",
+  "frontend/src/components/MessageContainer.tsx": "Single central scrollable container that displays all revealed lines in order with gentle auto-scroll to keep the newest line visible.",
+  "frontend/src/components/InkRevealLine.tsx": "Individual line component with handwriting-style ink-flow animation, smooth fade-in, and post-completion glow effect.",
+  "frontend/src/components/ChoiceButtons.tsx": "YES/NO button pair with interactive behaviors - NO shakes and fades with rejection message, YES triggers overload sequence.",
+  "frontend/src/components/OverloadOverlay.tsx": "Dramatic overlay displaying the three system error messages with slow reveal and ember-like flicker effects.",
+  "frontend/src/components/ScreenEffectsLayer.tsx": "Visual effects layer providing zoom, tremble, flash overlay, and background intensification during the overload sequence.",
+  "frontend/src/components/KissButton.tsx": "Glowing handwritten-style button for the final kiss interaction with pulsing glow animation.",
+  "frontend/src/components/KissEffectsLayer.tsx": "Kiss interaction effects including heart explosion, rising kiss emojis, and warm blush glow fill.",
+  "frontend/src/components/ParticleLayer.tsx": "Canvas-based particle system rendering subtle floating hearts, snowflakes, occasional pizza slices, and sparkles with intensity control; fixed TypeScript error by providing initial value for animationFrameRef.",
+  "frontend/src/components/PaperTextureOverlay.tsx": "Subtle full-screen paper texture overlay using the generated static asset to enhance the love letter aesthetic.",
+  "frontend/src/hooks/useSequentialReveal.ts": "Deterministic sequential reveal engine managing line-by-line text appearance with configurable delays, speeds, and post-line pauses.",
+  "frontend/src/content/script.ts": "Complete script content for all sequences (opening, confession, final) with exact line order, delays, and the long paragraph preserved character-for-character.",
+  "frontend/src/index.css": "Complete styling system with warm blush OKLCH color palette, handwriting/serif typography, ink-flow animations, particle effects, and mobile-responsive layout.",
+  "frontend/tailwind.config.js": "Extended Tailwind configuration with custom blush/rose color tokens, cursive/serif font families, glow shadows, and cinematic animation keyframes.",
+  "frontend/index.html": "HTML entry point with Google Fonts preconnect for Dancing Script (cursive) and Crimson Text (serif) fonts, mobile-optimized viewport."
+}

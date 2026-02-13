@@ -1,0 +1,308 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T12:42:12.063Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 12,
+    "implemented": 12,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create a single-screen, mobile-first layout with ONE central message container (no stacked chat bubbles) that displays all revealed lines in order inside the same container, with gentle auto-scroll to keep the newest line visible.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/MessageContainer.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/MessageContainer.tsx"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Ensure global behavior and polish: smooth transitions throughout, no background music, clean layout, and no duplicated text blocks across any branch paths; handle rapid tapping safely (e.g., prevent duplicate line injections or restarting sequences mid-animation).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useInteractionLock.ts",
+          "frontend/src/hooks/useSequentialReveal.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useSequentialReveal.ts",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Define and apply one coherent visual system (colors, typography scale, spacing, shadows/glows, motion language) consistent with an ‘intense cinematic lover girl’ dramatic love-letter aesthetic, avoiding blue/purple as primary accents; use it consistently across background, container, buttons, overlays, and particles.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Add the generated paper texture image as a static asset and use it as a very subtle full-screen overlay (low opacity, blend mode as appropriate) to support the ‘love letter’ paper feel without harming text readability.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/paper-texture-seamless.dim_2048x2048.png",
+          "frontend/src/components/PaperTextureOverlay.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/paper-texture-seamless.dim_2048x2048.png",
+          "frontend/src/components/PaperTextureOverlay.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement the sequential reveal engine for the message container: each sentence/line appears below the previous one with smooth fade-in plus a handwriting-style “ink flowing” animation (not robotic typing), cinematic pacing, and a subtle glow/fade after each sentence completes.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useSequentialReveal.ts",
+          "frontend/src/components/InkRevealLine.tsx",
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useSequentialReveal.ts",
+          "frontend/src/components/InkRevealLine.tsx",
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Apply the cinematic visual theme consistently across the page: soft white-to-blush-pink gradient background, gentle warm center glow, very subtle paper texture overlay, and typography that mixes an elegant handwritten cursive font with a soft serif font for supporting text; ensure an emotionally intimate, dramatic ‘love letter writing itself’ atmosphere.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/index.html",
+          "frontend/src/index.css",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/index.html",
+          "frontend/src/index.css",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Add a subtle, minimal particle layer (not cluttered) with slow romantic motion: soft floating glowing hearts, gentle drifting snowflakes, occasional tiny pizza slices, and small glowing heart particles rising upward; during the YES ‘system overload’ moment, briefly increase particle intensity/speed (still tasteful) and then return to normal.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ParticleLayer.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ParticleLayer.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Implement the Opening Sequence inside the single message container with the exact line order and pauses: “Hey you…” (pause 1s), “I need you to read this slowly.” (pause), “Like really slowly.” (pause), “Because this…” (pause), “Is my heart typing.” then pause 1.5s, then reveal “Will you be my valentine?”; after that line, render two buttons: “YES 💘” and “NO 😒” (soft rounded, subtle glow).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/content/script.ts",
+          "frontend/src/components/ChoiceButtons.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/content/script.ts",
+          "frontend/src/components/ChoiceButtons.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Implement NO button behavior: on tap, the NO button gently shakes, a new line appears below the buttons that reads exactly “That answer does not exist.”, then the NO button fades away softly while YES remains available.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ChoiceButtons.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ChoiceButtons.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Implement YES button behavior: trigger a cinematic ‘romantic system overload’ sequence including (1) intensified blush background, (2) soft zoom-in, (3) subtle screen tremble, (4) a soft pink-red flash overlay for ~2 seconds, (5) hearts expanding outward in slow motion, (6) brief swirl/speed-up of snow and pizza particles, and (7) an overlay that appears slowly and dramatically with these lines exactly: “ERROR 143: TOO MUCH LOVE DETECTED”, “SYSTEM OVERHEATING”, “HEART CAPACITY EXCEEDED”; overlay letters should flicker softly like glowing embers; after the overload, the scene returns to warm blush tones and continues the confession sequence in the SAME message container.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/OverloadOverlay.tsx",
+          "frontend/src/components/ScreenEffectsLayer.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/OverloadOverlay.tsx",
+          "frontend/src/components/ScreenEffectsLayer.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "After the YES overload calms down, reveal the emotional confession sequence sequentially in the SAME message container with gentle pauses between lines, using the exact line order provided, including the long paragraph that must be displayed EXACTLY as written (no wording changes) and with slightly slower reveal speed for that paragraph and a 2-second pause after it completes.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/content/script.ts",
+          "frontend/src/hooks/useSequentialReveal.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/content/script.ts",
+          "frontend/src/hooks/useSequentialReveal.ts",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Implement the Final Scene sequential reveal and final interaction: reveal “You chose me.” “And I choose you.” “Every time.” “In every universe.” then show a glowing handwritten button labeled exactly “Press here for a kiss 💋”. On press: trigger a soft heart explosion, floating kiss emojis rising upward, warm blush glow filling the screen, and a gentle slow fade; then fade in the final lines: “I choose you. Always.” “Forever fingers crossed.” “My love. My home.”",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/KissButton.tsx",
+          "frontend/src/components/KissEffectsLayer.tsx",
+          "frontend/src/content/script.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/KissButton.tsx",
+          "frontend/src/components/KissEffectsLayer.tsx",
+          "frontend/src/content/script.ts",
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/paper-texture-seamless.dim_2048x2048.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/ChoiceButtons.tsx",
+    "frontend/src/components/InkRevealLine.tsx",
+    "frontend/src/components/KissButton.tsx",
+    "frontend/src/components/KissEffectsLayer.tsx",
+    "frontend/src/components/MessageContainer.tsx",
+    "frontend/src/components/OverloadOverlay.tsx",
+    "frontend/src/components/PaperTextureOverlay.tsx",
+    "frontend/src/components/ParticleLayer.tsx",
+    "frontend/src/components/ScreenEffectsLayer.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/content/script.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useSequentialReveal.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

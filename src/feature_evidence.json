@@ -1,0 +1,245 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-screen-mobile-first-layout-with-one-central-message-container-no-stacked-chat-bubbles-that-displays-all-revealed-lines-in-order-inside-the-same-container-with-gentle-auto-scroll-to-keep-the-newest-line-visible",
+      "featureTitle": "Create a single-screen, mobile-first layout with ONE central message container (no stacked chat bubbles) that displays all revealed lines in order inside the same container, with gentle auto-scroll to keep the newest line visible.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/MessageContainer.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-sequential-reveal-engine-for-the-message-container-each-sentence-line-appears-below-the-previous-one-with-smooth-fade-in-plus-a-handwriting-style-ink-flowing-animation-not-robotic-typing-cinematic-pacing-and-a-subtle-glow-fade-after-each-sentence-completes",
+      "featureTitle": "Implement the sequential reveal engine for the message container: each sentence/line appears below the previous one with smooth fade-in plus a handwriting-style “ink flowing” animation (not robotic typing), cinematic pacing, and a subtle glow/fade after each sentence completes.",
+      "files": [
+        "frontend/src/components/InkRevealLine.tsx",
+        "frontend/src/hooks/useSequentialReveal.ts",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-the-cinematic-visual-theme-consistently-across-the-page-soft-white-to-blush-pink-gradient-background-gentle-warm-center-glow-very-subtle-paper-texture-overlay-and-typography-that-mixes-an-elegant-handwritten-cursive-font-with-a-soft-serif-font-for-supporting-text-ensure-an-emotionally-intimate-dramatic-love-letter-writing-itself-atmosphere",
+      "featureTitle": "Apply the cinematic visual theme consistently across the page: soft white-to-blush-pink gradient background, gentle warm center glow, very subtle paper texture overlay, and typography that mixes an elegant handwritten cursive font with a soft serif font for supporting text; ensure an emotionally intimate, dramatic ‘love letter writing itself’ atmosphere.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-subtle-minimal-particle-layer-not-cluttered-with-slow-romantic-motion-soft-floating-glowing-hearts-gentle-drifting-snowflakes-occasional-tiny-pizza-slices-and-small-glowing-heart-particles-rising-upward-during-the-yes-system-overload-moment-briefly-increase-particle-intensity-speed-still-tasteful-and-then-return-to-normal",
+      "featureTitle": "Add a subtle, minimal particle layer (not cluttered) with slow romantic motion: soft floating glowing hearts, gentle drifting snowflakes, occasional tiny pizza slices, and small glowing heart particles rising upward; during the YES ‘system overload’ moment, briefly increase particle intensity/speed (still tasteful) and then return to normal.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ParticleLayer.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-opening-sequence-inside-the-single-message-container-with-the-exact-line-order-and-pauses-hey-you-pause-1s-i-need-you-to-read-this-slowly-pause-like-really-slowly-pause-because-this-pause-is-my-heart-typing-then-pause-1-5s-then-reveal-will-you-be-my-valentine-after-that-line-render-two-buttons-yes-and-no-soft-rounded-subtle-glow",
+      "featureTitle": "Implement the Opening Sequence inside the single message container with the exact line order and pauses: “Hey you…” (pause 1s), “I need you to read this slowly.” (pause), “Like really slowly.” (pause), “Because this…” (pause), “Is my heart typing.” then pause 1.5s, then reveal “Will you be my valentine?”; after that line, render two buttons: “YES 💘” and “NO 😒” (soft rounded, subtle glow).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ChoiceButtons.tsx",
+        "frontend/src/content/script.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-no-button-behavior-on-tap-the-no-button-gently-shakes-a-new-line-appears-below-the-buttons-that-reads-exactly-that-answer-does-not-exist-then-the-no-button-fades-away-softly-while-yes-remains-available",
+      "featureTitle": "Implement NO button behavior: on tap, the NO button gently shakes, a new line appears below the buttons that reads exactly “That answer does not exist.”, then the NO button fades away softly while YES remains available.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ChoiceButtons.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-yes-button-behavior-trigger-a-cinematic-romantic-system-overload-sequence-including-1-intensified-blush-background-2-soft-zoom-in-3-subtle-screen-tremble-4-a-soft-pink-red-flash-overlay-for-2-seconds-5-hearts-expanding-outward-in-slow-motion-6-brief-swirl-speed-up-of-snow-and-pizza-particles-and-7-an-overlay-that-appears-slowly-and-dramatically-with-these-lines-exactly-error-143-too-much-love-detected-system-overheating-heart-capacity-exceeded-overlay-letters-should-flicker-softly-like-glowing-embers-after-the-overload-the-scene-returns-to-warm-blush-tones-and-continues-the-confession-sequence-in-the-same-message-container",
+      "featureTitle": "Implement YES button behavior: trigger a cinematic ‘romantic system overload’ sequence including (1) intensified blush background, (2) soft zoom-in, (3) subtle screen tremble, (4) a soft pink-red flash overlay for ~2 seconds, (5) hearts expanding outward in slow motion, (6) brief swirl/speed-up of snow and pizza particles, and (7) an overlay that appears slowly and dramatically with these lines exactly: “ERROR 143: TOO MUCH LOVE DETECTED”, “SYSTEM OVERHEATING”, “HEART CAPACITY EXCEEDED”; overlay letters should flicker softly like glowing embers; after the overload, the scene returns to warm blush tones and continues the confession sequence in the SAME message container.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/OverloadOverlay.tsx",
+        "frontend/src/components/ScreenEffectsLayer.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-after-the-yes-overload-calms-down-reveal-the-emotional-confession-sequence-sequentially-in-the-same-message-container-with-gentle-pauses-between-lines-using-the-exact-line-order-provided-including-the-long-paragraph-that-must-be-displayed-exactly-as-written-no-wording-changes-and-with-slightly-slower-reveal-speed-for-that-paragraph-and-a-2-second-pause-after-it-completes",
+      "featureTitle": "After the YES overload calms down, reveal the emotional confession sequence sequentially in the SAME message container with gentle pauses between lines, using the exact line order provided, including the long paragraph that must be displayed EXACTLY as written (no wording changes) and with slightly slower reveal speed for that paragraph and a 2-second pause after it completes.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/content/script.ts",
+        "frontend/src/hooks/useSequentialReveal.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-final-scene-sequential-reveal-and-final-interaction-reveal-you-chose-me-and-i-choose-you-every-time-in-every-universe-then-show-a-glowing-handwritten-button-labeled-exactly-press-here-for-a-kiss-on-press-trigger-a-soft-heart-explosion-floating-kiss-emojis-rising-upward-warm-blush-glow-filling-the-screen-and-a-gentle-slow-fade-then-fade-in-the-final-lines-i-choose-you-always-forever-fingers-crossed-my-love-my-home",
+      "featureTitle": "Implement the Final Scene sequential reveal and final interaction: reveal “You chose me.” “And I choose you.” “Every time.” “In every universe.” then show a glowing handwritten button labeled exactly “Press here for a kiss 💋”. On press: trigger a soft heart explosion, floating kiss emojis rising upward, warm blush glow filling the screen, and a gentle slow fade; then fade in the final lines: “I choose you. Always.” “Forever fingers crossed.” “My love. My home.”",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/KissButton.tsx",
+        "frontend/src/components/KissEffectsLayer.tsx",
+        "frontend/src/content/script.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-global-behavior-and-polish-smooth-transitions-throughout-no-background-music-clean-layout-and-no-duplicated-text-blocks-across-any-branch-paths-handle-rapid-tapping-safely-e-g-prevent-duplicate-line-injections-or-restarting-sequences-mid-animation",
+      "featureTitle": "Ensure global behavior and polish: smooth transitions throughout, no background music, clean layout, and no duplicated text blocks across any branch paths; handle rapid tapping safely (e.g., prevent duplicate line injections or restarting sequences mid-animation).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useSequentialReveal.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-define-and-apply-one-coherent-visual-system-colors-typography-scale-spacing-shadows-glows-motion-language-consistent-with-an-intense-cinematic-lover-girl-dramatic-love-letter-aesthetic-avoiding-blue-purple-as-primary-accents-use-it-consistently-across-background-container-buttons-overlays-and-particles",
+      "featureTitle": "Define and apply one coherent visual system (colors, typography scale, spacing, shadows/glows, motion language) consistent with an ‘intense cinematic lover girl’ dramatic love-letter aesthetic, avoiding blue/purple as primary accents; use it consistently across background, container, buttons, overlays, and particles.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-the-generated-paper-texture-image-as-a-static-asset-and-use-it-as-a-very-subtle-full-screen-overlay-low-opacity-blend-mode-as-appropriate-to-support-the-love-letter-paper-feel-without-harming-text-readability",
+      "featureTitle": "Add the generated paper texture image as a static asset and use it as a very subtle full-screen overlay (low opacity, blend mode as appropriate) to support the ‘love letter’ paper feel without harming text readability.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/PaperTextureOverlay.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
